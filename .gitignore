@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Data / PHI / protected files
+/data/raw/*
+/data/processed/*
+!data/README.md
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.dcm
+*.nii
+*.nii.gz
+*.csv
+*.parquet
+*.feather
+
+# Model artifacts
+/models/*
+!models/README.md
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+
+# Experiment outputs
+artifacts/
+outputs/
+roi_224/
+df_roi.csv
+logs/
+runs/
+wandb/
+mlruns/
+
+# Credentials
+*.json
+*.key
+*.pem
+credentials*
+service_account*
+
+# OS
+.DS_Store

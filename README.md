@@ -2,11 +2,15 @@
 
 > Deep learning pipeline for study-level lumbar spine MRI screening using DICOM preprocessing, transfer learning, transformer-based multi-slice aggregation, MedSAM-assisted ROI localization, and threshold tuning.
 
+[Portfolio case study](https://www.andrewwhitedata.com/airadiologyscreening) · [Notebook guide](#notebook-guide)
+
+**Research prototype · PyTorch · DICOM · ResNet18 · Transformers · MedSAM**
+
 ## Project summary
 
 This project explores whether deep learning can help pre-screen lumbar spine MRI studies for severe spinal canal stenosis. The workflow starts with raw DICOM MRI slices, converts them into model-ready image tensors, trains baseline and study-level models, then improves clinical focus by using MedSAM to isolate spinal regions of interest before classification.
 
-The final version is framed as **clinical decision support**: a system that can prioritize or flag studies for human review, not replace radiologists.
+The intended research use is **screening and prioritization for human review**. It is not clinically validated or authorized for patient care.
 
 ## Why this matters
 
@@ -60,7 +64,7 @@ spine-mri-screening-github/
 | ResNet18 high-recall checkpoint | Slice/study proxy | **0.9310 recall** | Demonstrates threshold/model behavior when missing severe cases is costly. |
 | Multi-slice ResNet18 + Transformer | Study-level | **0.8174 accuracy**, **0.7907 severe recall**, **0.6018 severe F1** | Treats each MRI study as a sequence/bag of slices rather than a single image. |
 | MedSAM ROI + ResNet18 classifier | Study-level | **0.916 AUROC**, **0.673 AP** | Shows that focusing on spinal ROIs improves ranking quality under class imbalance. |
-| Auto localizer + MedSAM + classifier | Study-level | **0.872 accuracy**, **0.857 AUROC**, **0.615 AP** | Closest to deployment because the ROI prompt is predicted instead of given. |
+| Auto localizer + MedSAM + classifier | Study-level | **0.872 accuracy**, **0.857 AUROC**, **0.615 AP** | Evaluates automated localization rather than assuming a known ROI prompt. |
 
 ## Technical highlights
 
@@ -126,10 +130,6 @@ The notebooks contain the full experimental workflows. The `src/` package stores
 - Results depend on the exact data split, preprocessing, model checkpoint, and threshold used.
 - External validation on new institutions/scanners would be required before any clinical use.
 - The intended use is triage/support for human review, not autonomous diagnosis.
-
-## Interview explanation
-
-> I built a study-level deep learning pipeline for lumbar spine MRI screening. The project started with DICOM preprocessing and a ResNet18 baseline, then moved into multi-slice modeling with transformer aggregation. To make the model focus on clinically relevant anatomy, I integrated MedSAM to crop spinal regions of interest and trained an ROI classifier. The final workflow predicts x/y coordinates, uses those as MedSAM prompts, classifies ROI crops, and aggregates slice predictions into a study-level severe stenosis risk score.
 
 ## Ethics note
 
